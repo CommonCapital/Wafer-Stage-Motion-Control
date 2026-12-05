@@ -1,0 +1,17 @@
+# Two coupled axes: each a rigid 5 kg stage; 5 % actuator cross-talk
+# (u_applied = Kc u_cmd, Kc = [[1, 0.05], [0.05, 1]]). Both axes move at once.
+name: two_axis
+plant:
+  type: two_axis
+  x: {type: rigid, m: 5.0, b: 20.0}
+  y: {type: rigid, m: 5.0, b: 20.0}
+  coupling: [[1.0, 0.05], [0.05, 1.0]]
+controller: {name: PD+FF, f_n: 20.0, zeta: 0.8, decouple: true}
+reference:
+  - {type: quintic, L: 10e-3, T: 0.1}
+  - {type: quintic, L: -5e-3, T: 0.1}
+sim: {Ts: 1e-4, t_end: 0.2, u_max: 50.0}
+compare:
+  controllers: [PD+FF, LQI+FF]
+  baseline: PD+FF
+output: {dir: results/two_axis}

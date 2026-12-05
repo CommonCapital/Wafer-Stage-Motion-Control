@@ -1,0 +1,12 @@
+# Point-to-point tracking: 10 mm quintic move in 100 ms on the rigid stage
+# (peak acceleration 5.8 m/s^2, peak feedforward force 32 N < 50 N).
+# Feedback only (PD, PID, LQI) vs feedback + model-based feedforward.
+name: tracking
+plant: {type: rigid, m: 5.0, b: 20.0, k: 0.0}
+controller: {name: PD+FF, f_n: 20.0, zeta: 0.8}
+reference: {type: quintic, L: 10e-3, T: 0.1}
+sim: {Ts: 1e-4, t_end: 0.2, u_max: 50.0, noise_rms: 0.0, delay: 0, seed: 0}
+compare:
+  controllers: [PD, PID, LQI, PD+FF, PID+FF, LQR+FF, LQI+FF]
+  baseline: PD
+output: {dir: results/tracking}

@@ -1,0 +1,12 @@
+# The manual's benchmark: 1 mm step on the rigid stage m x'' + b x' = u + d,
+# m = 5 kg, b = 20 N s/m, Ts = 0.1 ms, actuator limit +-50 N,
+# PD placed at f_n = 20 Hz, zeta = 0.8 (Kp = m wn^2 = 78 957 N/m, Kd = 2 zeta m wn - b = 985 N s/m).
+name: benchmark_step
+plant: {type: rigid, m: 5.0, b: 20.0, k: 0.0}
+controller: {name: PD, f_n: 20.0, zeta: 0.8}
+reference: {type: step, L: 1e-3}
+sim: {Ts: 1e-4, t_end: 0.3, u_max: 50.0, noise_rms: 0.0, delay: 0, seed: 0}
+compare:
+  controllers: [PD, PID, LQI]
+  baseline: PD
+output: {dir: results/benchmark_step}

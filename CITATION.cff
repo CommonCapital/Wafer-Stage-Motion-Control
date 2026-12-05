@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Wafer-Stage Motion Control: PID, feedforward, notch and LQG control of rigid and flexible stages with Monte Carlo robustness and a lithography digital twin"
+type: software
+authors:
+  - name: "CommonCapital"
+version: 1.0.0
+date-released: 2026-12-05
+license: MIT
+repository-code: "https://github.com/CommonCapital/Wafer-Stage-Motion-Control"
+url: "https://github.com/CommonCapital/Wafer-Stage-Motion-Control"
+keywords:
+  - motion control
+  - wafer stage
+  - feedforward
+  - LQG
+  - Kalman filter
+  - notch filter
+  - input shaping
+  - lithography
+abstract: >-
+  A tested Python library and interactive Streamlit app for nanometre wafer-stage
+  motion control. It simulates rigid, frictional, flexible two-mass and coupled
+  two-axis stages in sampled data with an exact zero-order hold; designs PD/PID
+  loops by pole placement with anti-windup, model-based (including flexible "snap")
+  feedforward, notch filters and input shapers, and LQR/LQI state feedback with a
+  Kalman estimator and loop-transfer recovery; measures tracking, settling,
+  overshoot, force, stability margins and closed-loop poles; and tests robustness
+  with seeded Monte Carlo trials over mass, damping, sensor noise and delay. A
+  digital twin passes the stage error during exposure through the Computational
+  Lithography Simulator to show its effect on image contrast and CD. Nineteen
+  validation checks compare the implementation with closed forms and python-control.

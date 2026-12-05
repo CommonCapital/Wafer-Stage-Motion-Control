@@ -1,0 +1,20 @@
+# Robustness: 100 seeded trials, true plant mass and damping +-20 %, sensor noise
+# 0-100 nm RMS, sensor delay 0-3 samples; controllers designed on the nominal model.
+# Every controller sees the same trials (paired comparison).
+name: montecarlo
+plant: {type: rigid, m: 5.0, b: 20.0, k: 0.0}
+controller: {f_n: 20.0, zeta: 0.8}
+reference: {type: quintic, L: 10e-3, T: 0.1}
+sim: {Ts: 1e-4, t_end: 0.2, u_max: 50.0}
+montecarlo:
+  n: 100
+  seed: 2024
+  controllers: [PD, PID+FF, PD+FF, LQI+FF]
+  baseline: PD
+  t_move_end: 0.1
+  ranges: {mass: [0.8, 1.2], damping: [0.8, 1.2], noise: [0.0, 100e-9], delay: [0, 3]}
+  sweeps:
+    mass: [0.6, 0.8, 1.0, 1.2, 1.5, 2.0]
+    delay: [0, 1, 2, 3, 5, 8]
+    noise: [0.0, 10e-9, 30e-9, 100e-9, 300e-9]
+output: {dir: results/montecarlo}

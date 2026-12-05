@@ -1,0 +1,18 @@
+# Lithography digital twin: the flexible two-axis stage (5 kg per axis, 178 Hz mode,
+# 3 % force cross-talk) scans one exposure slit (2 mm) at several speeds; the error
+# during the exposure window shifts (MA) and blurs (MSD) the 193 nm / NA 0.85 aerial
+# image of 100 nm lines and spaces (Computational Lithography Simulator).
+# Disturbances: 0.2 nm RMS sensor noise and 5 mN RMS white force noise per axis.
+# Sensor delay is studied in the Monte Carlo configs, not here (the LQG estimator does
+# not model a measurement delay).
+name: twin
+twin:
+  controllers: [PD+FF, LQI+FF]
+  v_scan: [0.05, 0.1, 0.2, 0.3]
+  noise: 0.2e-9
+  delay: 0
+  white_force: 0.005
+  slit: 2e-3
+  seed: 0
+  jitter_nm: [0, 2, 5, 10, 15, 20, 30, 40, 50]
+output: {dir: results/twin}

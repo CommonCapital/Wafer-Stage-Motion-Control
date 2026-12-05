@@ -1,0 +1,14 @@
+# Flexible stage: motor m1 = 4 kg and wafer table m2 = 1 kg coupled by kf = 1e6 N/m,
+# bf = 40 N s/m (resonance 177.9 Hz, collocated antiresonance 159.2 Hz). The sensor
+# measures the wafer table (non-collocated). PID loops use a notch at the resonance;
+# feedforward includes the flexible "snap" term. The move is the jerk-continuous septic
+# profile: a quintic's jerk jumps would need impulsive motor forces for exact tracking.
+name: flexible
+plant: {type: two_mass, m1: 4.0, m2: 1.0, kf: 1.0e6, bf: 40.0, b1: 20.0, b2: 0.0}
+controller: {name: PD+FF, f_n: 20.0, zeta: 0.8, notch: true}
+reference: {type: septic, L: 10e-3, T: 0.12}
+sim: {Ts: 1e-4, t_end: 0.2, u_max: 50.0, noise_rms: 0.0, delay: 0, seed: 0}
+compare:
+  controllers: [PD, PD+FF, PID+FF, LQR+FF, LQI+FF]
+  baseline: PD
+output: {dir: results/flexible}

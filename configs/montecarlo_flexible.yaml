@@ -1,0 +1,15 @@
+# The same Monte Carlo on the flexible two-mass stage (mass and damping errors move the
+# resonance by up to +-10 %, so the notch is detuned). Septic move, as in flexible.yaml.
+name: montecarlo_flexible
+plant: {type: two_mass, m1: 4.0, m2: 1.0, kf: 1.0e6, bf: 40.0, b1: 20.0, b2: 0.0}
+controller: {f_n: 20.0, zeta: 0.8, notch: true}
+reference: {type: septic, L: 10e-3, T: 0.12}
+sim: {Ts: 1e-4, t_end: 0.2, u_max: 50.0}
+montecarlo:
+  n: 100
+  seed: 2024
+  controllers: [PD, PD+FF, LQI+FF]
+  baseline: PD
+  t_move_end: 0.1
+  ranges: {mass: [0.8, 1.2], damping: [0.8, 1.2], noise: [0.0, 100e-9], delay: [0, 3]}
+output: {dir: results/montecarlo_flexible}

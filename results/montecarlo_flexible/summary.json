@@ -1,0 +1,130 @@
+{
+  "baseline": "PD",
+  "aggregate": [
+    {
+      "controller": "PD",
+      "trials": 100,
+      "stable_fraction": 1.0,
+      "overshoot_mean_pct": 2.196239647489764,
+      "overshoot_worst_pct": 2.9150387391780814,
+      "limit_violations": 0,
+      "rms_error_move_median": 0.0001920468992613373,
+      "rms_error_move_p95": 0.0002347251477201976,
+      "rms_error_move_worst": 0.00024644407488223416,
+      "settling_p95": 0.1164,
+      "pass_fraction": 1.0
+    },
+    {
+      "controller": "PD+FF",
+      "trials": 100,
+      "stable_fraction": 1.0,
+      "overshoot_mean_pct": 0.07885958245364387,
+      "overshoot_worst_pct": 0.4176613323431805,
+      "limit_violations": 0,
+      "rms_error_move_median": 3.345648797489636e-05,
+      "rms_error_move_p95": 5.0894206237265544e-05,
+      "rms_error_move_worst": 6.205443944438534e-05,
+      "settling_p95": 0.1008,
+      "pass_fraction": 1.0,
+      "improvement_median_pct": 83.55455795813108,
+      "improvement_worst_pct": 58.6178596974439,
+      "improvement_ge_30_fraction": 1.0
+    },
+    {
+      "controller": "LQI+FF",
+      "trials": 100,
+      "stable_fraction": 1.0,
+      "overshoot_mean_pct": 0.091602621151983,
+      "overshoot_worst_pct": 0.23776508983434919,
+      "limit_violations": 0,
+      "rms_error_move_median": 3.538479834957972e-05,
+      "rms_error_move_p95": 4.818570480402561e-05,
+      "rms_error_move_worst": 5.911324580741281e-05,
+      "settling_p95": 0.1008,
+      "pass_fraction": 1.0,
+      "improvement_median_pct": 82.11868326406999,
+      "improvement_worst_pct": 66.27954501832481,
+      "improvement_ge_30_fraction": 1.0
+    }
+  ],
+  "metadata": {
+    "timestamp_utc": "2026-12-05T17:15:37+00:00",
+    "git_commit": "unversioned",
+    "seed": 2024,
+    "config": {
+      "name": "montecarlo_flexible",
+      "plant": {
+        "type": "two_mass",
+        "m1": 4.0,
+        "m2": 1.0,
+        "kf": 1000000.0,
+        "bf": 40.0,
+        "b1": 20.0,
+        "b2": 0.0
+      },
+      "controller": {
+        "f_n": 20.0,
+        "zeta": 0.8,
+        "notch": true
+      },
+      "reference": {
+        "type": "septic",
+        "L": 0.01,
+        "T": 0.12
+      },
+      "sim": {
+        "Ts": 0.0001,
+        "t_end": 0.2,
+        "u_max": 50.0
+      },
+      "montecarlo": {
+        "n": 100,
+        "seed": 2024,
+        "controllers": [
+          "PD",
+          "PD+FF",
+          "LQI+FF"
+        ],
+        "baseline": "PD",
+        "t_move_end": 0.1,
+        "ranges": {
+          "mass": [
+            0.8,
+            1.2
+          ],
+          "damping": [
+            0.8,
+            1.2
+          ],
+          "noise": [
+            0.0,
+            1e-07
+          ],
+          "delay": [
+            0,
+            3
+          ]
+        }
+      },
+      "output": {
+        "dir": "results/montecarlo_flexible"
+      }
+    },
+    "versions": {
+      "python": "3.12.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "wafer-stage-control": "1.0.0",
+      "control": "0.10.2",
+      "pandas": "3.1.2",
+      "lithography": "1.0.0"
+    },
+    "hardware": {
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "machine": "arm64",
+      "processor": "arm",
+      "cpu_count": 8
+    }
+  }
+}

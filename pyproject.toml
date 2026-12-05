@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wafer-stage-control"
+version = "1.0.0"
+description = "Wafer-stage motion control: rigid and flexible stage models, PID / feedforward / notch / LQG control, sampled-data simulation, Monte Carlo robustness and a lithography digital twin"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "CommonCapital" }]
+requires-python = ">=3.11"
+keywords = ["motion-control", "wafer-stage", "pid", "feedforward", "lqr", "lqg", "kalman-filter",
+            "notch-filter", "input-shaping", "lithography", "semiconductor", "control-systems"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+# python-control is used only by the validation suite, as an independent cross-check of
+# the DARE / LQR solution and the stability margins.
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "h5py>=3.9",
+    "pyyaml>=6",
+    "pandas>=2",
+    "control>=0.10",
+]
+
+[project.urls]
+Homepage = "https://github.com/CommonCapital/Wafer-Stage-Motion-Control"
+Repository = "https://github.com/CommonCapital/Wafer-Stage-Motion-Control.git"
+Issues = "https://github.com/CommonCapital/Wafer-Stage-Motion-Control/issues"
+Changelog = "https://github.com/CommonCapital/Wafer-Stage-Motion-Control/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/CommonCapital/Wafer-Stage-Motion-Control#readme"
+
+[project.optional-dependencies]
+# The lithography digital twin images the stage error with the Computational Lithography
+# Simulator (https://github.com/CommonCapital/Computational-Lithography-Simulator).
+twin = [
+    "litho-sim @ git+https://github.com/CommonCapital/Computational-Lithography-Simulator.git@605fa6faf8436d728efd16d6e925c341e6a803d0",
+]
+app = ["streamlit>=1.40"]
+dev = ["pytest>=8", "ruff>=0.6", "jupyter", "nbconvert", "ipykernel", "streamlit>=1.40",
+       "pytest-playwright>=0.5"]
+
+[project.scripts]
+waferstage = "waferstage.cli:main"
+
+[tool.setuptools]
+packages = ["waferstage"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "e2e: browser end-to-end tests of the Streamlit front end (need Playwright + a browser)",
+    "slow: Monte Carlo and twin runs (still well under a minute each)",
+    "litho: needs the optional lithography model (pip install '.[twin]')",
+]
+addopts = "-m 'not e2e'"
+filterwarnings = ["ignore::DeprecationWarning:control.*", "ignore::UserWarning:control.*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+ignore = ["E731", "E741"]  # lambdas as small references; physics names like I, l
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B"]
+"experiments/*" = ["E402"]
+"docs/*" = ["E402"]
+"app/*" = ["E501"]  # LaTeX in the Theory tab

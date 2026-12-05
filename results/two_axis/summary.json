@@ -1,0 +1,138 @@
+{
+  "baseline": "PD+FF",
+  "metric": "rms_error_move",
+  "rows": [
+    {
+      "controller": "PD+FF",
+      "rms_error_move": 7.772330508131894e-10,
+      "peak_error_move": 1.4636800937939398e-09,
+      "rms_error_after": 3.057476320069441e-10,
+      "peak_error_after": 1.4178949524906725e-09,
+      "rms_error": 5.906894306511778e-10,
+      "peak_error": 1.4636800937939398e-09,
+      "settling_time": 0.0864,
+      "overshoot_pct": 1.4636800937939398e-05,
+      "final_error": 9.887750340720203e-14,
+      "force_rms": 15.138256386453712,
+      "force_peak": 31.442743718596677,
+      "saturation_fraction": 0.0,
+      "limit_violation": false,
+      "t_move_end": 0.1,
+      "rms_error_y": 2.9534471533134053e-10,
+      "peak_error_y": 7.318400468969699e-10,
+      "runtime_s": 0.05699362499944982,
+      "stable_linear": true,
+      "spectral_radius": 0.9895893323009826,
+      "meets_overshoot": true,
+      "no_limit_violation": true,
+      "rms_improvement_pct": 0.0,
+      "meets_improvement": true
+    },
+    {
+      "controller": "LQI+FF",
+      "rms_error_move": 2.1372400849393766e-09,
+      "peak_error_move": 4.326294831061284e-09,
+      "rms_error_after": 9.750084937647877e-10,
+      "peak_error_after": 4.298505763139504e-09,
+      "rms_error": 1.661361552546216e-09,
+      "peak_error": 4.326294831061284e-09,
+      "settling_time": 0.0864,
+      "overshoot_pct": 4.3262948310612837e-05,
+      "final_error": 3.7989224613288464e-11,
+      "force_rms": 15.138238110258039,
+      "force_peak": 31.442677661419875,
+      "saturation_fraction": 0.0,
+      "limit_violation": false,
+      "t_move_end": 0.1,
+      "rms_error_y": 8.597092257441235e-10,
+      "peak_error_y": 2.223765918803189e-09,
+      "runtime_s": 0.0667687080003816,
+      "stable_linear": true,
+      "spectral_radius": 0.9968699286103961,
+      "meets_overshoot": true,
+      "no_limit_violation": true,
+      "rms_improvement_pct": -174.980597222836,
+      "meets_improvement": false
+    }
+  ],
+  "metadata": {
+    "timestamp_utc": "2026-12-05T17:05:44+00:00",
+    "git_commit": "unversioned",
+    "seed": null,
+    "config": {
+      "name": "two_axis",
+      "plant": {
+        "type": "two_axis",
+        "x": {
+          "type": "rigid",
+          "m": 5.0,
+          "b": 20.0
+        },
+        "y": {
+          "type": "rigid",
+          "m": 5.0,
+          "b": 20.0
+        },
+        "coupling": [
+          [
+            1.0,
+            0.05
+          ],
+          [
+            0.05,
+            1.0
+          ]
+        ]
+      },
+      "controller": {
+        "name": "PD+FF",
+        "f_n": 20.0,
+        "zeta": 0.8,
+        "decouple": true
+      },
+      "reference": [
+        {
+          "type": "quintic",
+          "L": 0.01,
+          "T": 0.1
+        },
+        {
+          "type": "quintic",
+          "L": -0.005,
+          "T": 0.1
+        }
+      ],
+      "sim": {
+        "Ts": 0.0001,
+        "t_end": 0.2,
+        "u_max": 50.0
+      },
+      "compare": {
+        "controllers": [
+          "PD+FF",
+          "LQI+FF"
+        ],
+        "baseline": "PD+FF"
+      },
+      "output": {
+        "dir": "results/two_axis"
+      }
+    },
+    "versions": {
+      "python": "3.12.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "wafer-stage-control": "1.0.0",
+      "control": "0.10.2",
+      "pandas": "3.1.2",
+      "lithography": "1.0.0"
+    },
+    "hardware": {
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "machine": "arm64",
+      "processor": "arm",
+      "cpu_count": 8
+    }
+  }
+}

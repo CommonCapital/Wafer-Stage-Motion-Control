@@ -1,0 +1,157 @@
+{
+  "baseline": "PD",
+  "metric": "rms_error_move",
+  "rows": [
+    {
+      "controller": "PD",
+      "rms_error_move": 0.00017630424419931833,
+      "peak_error_move": 0.001,
+      "rms_error_after": 0.0,
+      "peak_error_after": 0.0,
+      "rms_error": 0.00017630424419931833,
+      "peak_error": 0.001,
+      "settling_time": 0.0308,
+      "overshoot_pct": 1.2086499241594373,
+      "final_error": 3.2742905609062234e-17,
+      "force_rms": 6.761917132130721,
+      "force_peak": 50.0,
+      "saturation_fraction": 0.009663445518160613,
+      "limit_violation": true,
+      "t_move_end": 0.3,
+      "runtime_s": 0.03655008299938345,
+      "stable_linear": true,
+      "spectral_radius": 0.9895893323009826,
+      "gain_margin_db": 39.90717486243557,
+      "gain_reduction_margin_db": Infinity,
+      "phase_margin_deg": 68.07827559904476,
+      "f_gain_cross_hz": 33.87344697897665,
+      "f_phase_cross_hz": 1593.5642759974596,
+      "modulus_margin": 0.9611499444659065,
+      "delay_margin_s": 0.005582730367707348,
+      "meets_overshoot": true,
+      "no_limit_violation": false,
+      "rms_improvement_pct": 0.0,
+      "meets_improvement": true
+    },
+    {
+      "controller": "PID",
+      "rms_error_move": 0.00018464499740641975,
+      "peak_error_move": 0.001,
+      "rms_error_after": 0.0,
+      "peak_error_after": 0.0,
+      "rms_error": 0.00018464499740641975,
+      "peak_error": 0.001,
+      "settling_time": 0.0993,
+      "overshoot_pct": 21.988848567431145,
+      "final_error": 1.5565467946683509e-09,
+      "force_rms": 7.057168617176044,
+      "force_peak": 50.0,
+      "saturation_fraction": 0.009663445518160613,
+      "limit_violation": true,
+      "t_move_end": 0.3,
+      "runtime_s": 0.03293024999948102,
+      "stable_linear": true,
+      "spectral_radius": 0.995324616423013,
+      "gain_margin_db": 39.90712600848828,
+      "gain_reduction_margin_db": 19.378575713268706,
+      "phase_margin_deg": 66.50976636226912,
+      "f_gain_cross_hz": 32.64891458847383,
+      "f_phase_cross_hz": 1593.530704446317,
+      "modulus_margin": 0.9611521395122378,
+      "delay_margin_s": 0.0056586674728698605,
+      "meets_overshoot": false,
+      "no_limit_violation": false,
+      "rms_improvement_pct": -4.7308862273740315,
+      "meets_improvement": false
+    },
+    {
+      "controller": "LQI",
+      "rms_error_move": 0.00017326046195643424,
+      "peak_error_move": 0.001,
+      "rms_error_after": 0.0,
+      "peak_error_after": 0.0,
+      "rms_error": 0.00017326046195643424,
+      "peak_error": 0.001,
+      "settling_time": 0.0916,
+      "overshoot_pct": 18.614053712856492,
+      "final_error": 2.942507405703093e-08,
+      "force_rms": 8.302066438898756,
+      "force_peak": 50.0,
+      "saturation_fraction": 0.015328223925358214,
+      "limit_violation": true,
+      "t_move_end": 0.3,
+      "runtime_s": 0.09559179200005019,
+      "stable_linear": true,
+      "spectral_radius": 0.996869292750212,
+      "gain_margin_db": 29.852685044073198,
+      "gain_reduction_margin_db": 19.936416612660217,
+      "phase_margin_deg": 59.92411047103394,
+      "f_gain_cross_hz": 33.26547938553868,
+      "f_phase_cross_hz": 711.4037174403804,
+      "modulus_margin": 0.9384215238712134,
+      "delay_margin_s": 0.005003861825959471,
+      "meets_overshoot": false,
+      "no_limit_violation": false,
+      "rms_improvement_pct": 1.726437305413353,
+      "meets_improvement": false
+    }
+  ],
+  "metadata": {
+    "timestamp_utc": "2026-12-05T17:05:39+00:00",
+    "git_commit": "unversioned",
+    "seed": null,
+    "config": {
+      "name": "benchmark_step",
+      "plant": {
+        "type": "rigid",
+        "m": 5.0,
+        "b": 20.0,
+        "k": 0.0
+      },
+      "controller": {
+        "name": "PD",
+        "f_n": 20.0,
+        "zeta": 0.8
+      },
+      "reference": {
+        "type": "step",
+        "L": 0.001
+      },
+      "sim": {
+        "Ts": 0.0001,
+        "t_end": 0.3,
+        "u_max": 50.0,
+        "noise_rms": 0.0,
+        "delay": 0,
+        "seed": 0
+      },
+      "compare": {
+        "controllers": [
+          "PD",
+          "PID",
+          "LQI"
+        ],
+        "baseline": "PD"
+      },
+      "output": {
+        "dir": "results/benchmark_step"
+      }
+    },
+    "versions": {
+      "python": "3.12.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "wafer-stage-control": "1.0.0",
+      "control": "0.10.2",
+      "pandas": "3.1.2",
+      "lithography": "1.0.0"
+    },
+    "hardware": {
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "machine": "arm64",
+      "processor": "arm",
+      "cpu_count": 8
+    }
+  }
+}

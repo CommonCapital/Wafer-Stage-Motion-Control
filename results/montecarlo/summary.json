@@ -1,0 +1,168 @@
+{
+  "baseline": "PD",
+  "aggregate": [
+    {
+      "controller": "PD",
+      "trials": 100,
+      "stable_fraction": 1.0,
+      "overshoot_mean_pct": 2.9331640774982963,
+      "overshoot_worst_pct": 3.7649016430836046,
+      "limit_violations": 0,
+      "rms_error_move_median": 0.00022132740658342465,
+      "rms_error_move_p95": 0.0002712350455024487,
+      "rms_error_move_worst": 0.00028382780285478217,
+      "settling_p95": 0.107,
+      "pass_fraction": 1.0
+    },
+    {
+      "controller": "PID+FF",
+      "trials": 100,
+      "stable_fraction": 1.0,
+      "overshoot_mean_pct": 0.2105014328275959,
+      "overshoot_worst_pct": 0.6073910773300023,
+      "limit_violations": 0,
+      "rms_error_move_median": 3.969381919795783e-05,
+      "rms_error_move_p95": 5.416877335366434e-05,
+      "rms_error_move_worst": 6.529104246441857e-05,
+      "settling_p95": 0.0883,
+      "pass_fraction": 1.0,
+      "improvement_median_pct": 82.10780249485438,
+      "improvement_worst_pct": 64.91743560249577,
+      "improvement_ge_30_fraction": 1.0
+    },
+    {
+      "controller": "PD+FF",
+      "trials": 100,
+      "stable_fraction": 1.0,
+      "overshoot_mean_pct": 0.1341971907523854,
+      "overshoot_worst_pct": 0.6360645487158909,
+      "limit_violations": 0,
+      "rms_error_move_median": 3.626450902985908e-05,
+      "rms_error_move_p95": 5.3976813775874025e-05,
+      "rms_error_move_worst": 6.73901563898969e-05,
+      "settling_p95": 0.0878,
+      "pass_fraction": 1.0,
+      "improvement_median_pct": 84.46314389211452,
+      "improvement_worst_pct": 61.08143400942648,
+      "improvement_ge_30_fraction": 1.0
+    },
+    {
+      "controller": "LQI+FF",
+      "trials": 100,
+      "stable_fraction": 1.0,
+      "overshoot_mean_pct": 0.13648391968386875,
+      "overshoot_worst_pct": 0.36789668593825015,
+      "limit_violations": 0,
+      "rms_error_move_median": 3.468716317557604e-05,
+      "rms_error_move_p95": 4.7872495781696416e-05,
+      "rms_error_move_worst": 5.773427346947968e-05,
+      "settling_p95": 0.0877,
+      "pass_fraction": 1.0,
+      "improvement_median_pct": 84.61828592380157,
+      "improvement_worst_pct": 70.45080274040534,
+      "improvement_ge_30_fraction": 1.0
+    }
+  ],
+  "metadata": {
+    "timestamp_utc": "2026-12-05T17:15:22+00:00",
+    "git_commit": "unversioned",
+    "seed": 2024,
+    "config": {
+      "name": "montecarlo",
+      "plant": {
+        "type": "rigid",
+        "m": 5.0,
+        "b": 20.0,
+        "k": 0.0
+      },
+      "controller": {
+        "f_n": 20.0,
+        "zeta": 0.8
+      },
+      "reference": {
+        "type": "quintic",
+        "L": 0.01,
+        "T": 0.1
+      },
+      "sim": {
+        "Ts": 0.0001,
+        "t_end": 0.2,
+        "u_max": 50.0
+      },
+      "montecarlo": {
+        "n": 100,
+        "seed": 2024,
+        "controllers": [
+          "PD",
+          "PID+FF",
+          "PD+FF",
+          "LQI+FF"
+        ],
+        "baseline": "PD",
+        "t_move_end": 0.1,
+        "ranges": {
+          "mass": [
+            0.8,
+            1.2
+          ],
+          "damping": [
+            0.8,
+            1.2
+          ],
+          "noise": [
+            0.0,
+            1e-07
+          ],
+          "delay": [
+            0,
+            3
+          ]
+        },
+        "sweeps": {
+          "mass": [
+            0.6,
+            0.8,
+            1.0,
+            1.2,
+            1.5,
+            2.0
+          ],
+          "delay": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            8
+          ],
+          "noise": [
+            0.0,
+            1e-08,
+            3e-08,
+            1e-07,
+            3e-07
+          ]
+        }
+      },
+      "output": {
+        "dir": "results/montecarlo"
+      }
+    },
+    "versions": {
+      "python": "3.12.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "wafer-stage-control": "1.0.0",
+      "control": "0.10.2",
+      "pandas": "3.1.2",
+      "lithography": "1.0.0"
+    },
+    "hardware": {
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "machine": "arm64",
+      "processor": "arm",
+      "cpu_count": 8
+    }
+  }
+}
